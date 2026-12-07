@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alex Rivera — Principal Product & Data Visualization Designer</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#09090B',
+            surface: '#111115',
+            surfaceElevated: '#17171D',
+            accentCyan: '#22D3EE',
+            accentEmerald: '#10B981',
+            accentAmber: '#F59E0B',
+            accentIndigo: '#6366F1',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #09090B;
+      color: #F4F4F5;
+      font-family: 'Inter', sans-serif;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .glass-panel {
+      background: rgba(17, 17, 21, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .grid-bg {
+      background-size: 44px 44px;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    }
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #09090B;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #27272A;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3F3F46;
+    }
+  </style>
+</head>
+<body class="min-h-screen grid-bg selection:bg-cyan-500/30 selection:text-cyan-200 overflow-x-hidden">
+
+  <!-- Sticky Navigation Bar -->
+  <header class="sticky top-0 z-40 glass-panel border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="#overview" onclick="closeFlagshipModal(); return true;" class="flex items-center gap-3 group">
+        <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-400/20 to-indigo-500/20 border border-cyan-400/30 flex items-center justify-center font-mono text-xs font-bold text-cyan-300 group-hover:border-cyan-300 transition">
+          AR
+        </span>
+        <div>
+          <span class="font-display font-bold text-sm tracking-tight text-white block leading-none">Alex Rivera</span>
+          <span class="text-[11px] text-zinc-400 font-mono mt-1 block">Principal Product & Data Design</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-xs font-medium text-zinc-400">
+        <a href="#overview" class="hover:text-white transition">Overview</a>
+        <a href="#work" class="hover:text-white transition">Selected Work</a>
+        <button onclick="openFlagshipModal()" class="text-cyan-300 hover:text-cyan-200 transition flex items-center gap-1.5 font-mono">
+          <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse"></span>
+          #logipulse
+        </button>
+        <a href="#methodology" class="hover:text-white transition">Design System</a>
+        <a href="#contact" class="hover:text-white transition">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <button onclick="openFlagshipModal()" class="px-3.5 py-2 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-zinc-950 font-semibold text-xs transition shadow-lg shadow-cyan-500/15 flex items-center gap-1.5">
+          <span>Open Flagship Work</span>
+          <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 1. EXECUTIVE HERO SECTION (Answer 1 Landing) -->
+  <section id="overview" class="relative max-w-6xl mx-auto px-4 sm:px-6 pt-16 pb-16 sm:pt-24 sm:pb-20">
+    <!-- Subtle Ambient Glow -->
+    <div class="absolute top-12 left-1/3 w-96 h-64 bg-cyan-500/10 blur-[120px] rounded-full pointer-events-none"></div>
+
+    <div class="relative z-10 max-w-4xl">
+      <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 text-xs font-mono mb-6">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        Portfolio Index • Product Architecture, Data Visualization & Design Systems
+      </div>
+
+      <h1 class="font-display text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-[1.08]">
+        Turning high-density <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-sky-400 to-emerald-300">telemetry & AI systems</span> into calm, decisive software.
+      </h1>
+
+      <p class="mt-6 text-base sm:text-lg text-zinc-400 max-w-2xl leading-relaxed">
+        I partner with engineering and product teams to architect data-intensive platforms, probabilistic forecasting tools, and multi-brand design systems built for operational clarity under pressure.
+      </p>
+
+      <div class="mt-8 flex flex-wrap items-center gap-3.5">
+        <button onclick="openFlagshipModal()" class="px-5 py-3 rounded-xl bg-white text-zinc-950 font-semibold text-sm hover:bg-zinc-200 transition flex items-center gap-2 shadow-lg">
+          <i data-lucide="sparkles" class="w-4 h-4 text-indigo-600"></i>
+          Launch Flagship Case Study (#logipulse)
+        </button>
+        <a href="#work" class="px-5 py-3 rounded-xl bg-surface border border-white/10 text-zinc-200 font-medium text-sm hover:bg-surfaceElevated transition">
+          Browse All 4 Case Studies
+        </a>
+      </div>
+    </div>
+
+    <!-- 4-Card Executive Impact Bar -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-14">
+      <div class="glass-panel rounded-2xl p-5">
+        <div class="text-xs font-mono text-zinc-400 uppercase tracking-wider">Incident Triage</div>
+        <div class="font-mono text-2xl sm:text-3xl font-bold text-white tabular-nums mt-1.5">-34.0%</div>
+        <div class="text-xs text-emerald-400 mt-1">Faster operator resolution</div>
+      </div>
+      <div class="glass-panel rounded-2xl p-5">
+        <div class="text-xs font-mono text-zinc-400 uppercase tracking-wider">Design Tokens</div>
+        <div class="font-mono text-2xl sm:text-3xl font-bold text-cyan-300 tabular-nums mt-1.5">140+</div>
+        <div class="text-xs text-zinc-400 mt-1">WCAG AAA accessible primitives</div>
+      </div>
+      <div class="glass-panel rounded-2xl p-5">
+        <div class="text-xs font-mono text-zinc-400 uppercase tracking-wider">Forecast Clarity</div>
+        <div class="font-mono text-2xl sm:text-3xl font-bold text-emerald-300 tabular-nums mt-1.5">99.2%</div>
+        <div class="text-xs text-zinc-400 mt-1">Operator confidence score</div>
+      </div>
+      <div class="glass-panel rounded-2xl p-5">
+        <div class="text-xs font-mono text-zinc-400 uppercase tracking-wider">Client Volume</div>
+        <div class="font-mono text-2xl sm:text-3xl font-bold text-amber-300 tabular-nums mt-1.5">$1.8B+</div>
+        <div class="text-xs text-zinc-400 mt-1">Managed across shipped UIs</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. STRUCTURED SELECTED WORK GRID (Answer 1 Portfolio Showcase) -->
+  <section id="work" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 border-t border-white/10">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+      <div>
+        <span class="font-mono text-xs uppercase tracking-widest text-cyan-400">01 / Selected Work Index</span>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1.5">Shipped Product & Systems Architecture</h2>
+        <p class="text-sm text-zinc-400 mt-1.5 max-w-xl">
+          Filter across AI telemetry, tokenized design systems, and financial operations. Click the flagship card to launch its live simulation sandbox.
+        </p>
+      </div>
+
+      <!-- Category Filter Controls -->
+      <div class="flex flex-wrap gap-2" id="filter-controls">
+        <button data-filter="all" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-mono bg-white text-zinc-950 font-semibold transition">
+          All Work (4)
+        </button>
+        <button data-filter="analytics" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-mono bg-surface text-zinc-400 border border-white/10 hover:text-white transition">
+          Data & AI
+        </button>
+        <button data-filter="systems" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-mono bg-surface text-zinc-400 border border-white/10 hover:text-white transition">
+          Design Systems
+        </button>
+        <button data-filter="fintech" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-mono bg-surface text-zinc-400 border border-white/10 hover:text-white transition">
+          FinTech & Ops
+        </button>
+      </div>
+    </div>
+
+    <!-- 2x2 Well-Organized Project Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="projects-grid">
+
+      <!-- PROJECT 1: FLAGSHIP CREATIVE WORK (Answer 2 Target) -->
+      <article data-category="analytics" onclick="openFlagshipModal()" class="cursor-pointer group glass-panel rounded-2xl overflow-hidden border border-cyan-400/30 hover:border-cyan-300 transition flex flex-col justify-between shadow-xl">
+        <div>
+          <!-- Pure SVG Telemetry Preview Thumbnail -->
+          <div class="p-5 bg-zinc-950/90 border-b border-white/10 relative overflow-hidden">
+            <div class="flex items-center justify-between text-[11px] font-mono mb-3">
+              <span class="px-2.5 py-0.5 rounded bg-cyan-400/15 border border-cyan-400/30 text-cyan-300 font-semibold">★ FLAGSHIP WORK (#logipulse)</span>
+              <span class="text-emerald-400 flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
+                LIVE SANDBOX
+              </span>
+            </div>
+            <svg viewBox="0 0 420 110" class="w-full h-28 rounded-lg bg-obsidian border border-white/5 p-2">
+              <defs>
+                <linearGradient id="cardGrad1" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#22D3EE" />
+                  <stop offset="100%" stop-color="#10B981" />
+                </linearGradient>
+              </defs>
+              <line x1="0" y1="28" x2="420" y2="28" stroke="rgba(255,255,255,0.05)" stroke-dasharray="3 3"/>
+              <line x1="0" y1="56" x2="420" y2="56" stroke="rgba(255,255,255,0.05)" stroke-dasharray="3 3"/>
+              <line x1="0" y1="84" x2="420" y2="84" stroke="rgba(255,255,255,0.05)" stroke-dasharray="3 3"/>
+              <!-- Uncertainty Cone -->
+              <polygon points="180,55 395,20 395,78" fill="rgba(34,211,238,0.10)" />
+              <!-- Baseline Route -->
+              <path d="M 20 82 Q 110 30, 180 55 T 395 36" fill="none" stroke="url(#cardGrad1)" stroke-width="2.5" stroke-linecap="round"/>
+              <!-- Alternate AI Route -->
+              <path d="M 180 55 Q 280 86, 395 36" fill="none" stroke="#F59E0B" stroke-width="1.75" stroke-dasharray="4 4"/>
+              <circle cx="20" cy="82" r="4" fill="#22D3EE"/>
+              <circle cx="180" cy="55" r="4.5" fill="#F59E0B"/>
+              <circle cx="395" cy="36" r="4.5" fill="#10B981"/>
+              <text x="16" y="102" fill="#71717A" font-size="9" font-family="JetBrains Mono">ORIGIN HUB</text>
+              <text x="155" y="42" fill="#FBBF24" font-size="9" font-family="JetBrains Mono">AI REROUTE</text>
+              <text x="335" y="24" fill="#34D399" font-size="9" font-family="JetBrains Mono">98.1% SLA</text>
+            </svg>
+          </div>
+
+          <div class="p-6">
+            <div class="flex items-center justify-between text-xs font-mono text-zinc-400 mb-2">
+              <span>DATA VISUALIZATION & AI COPILOT</span>
+              <span>2026</span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white group-hover:text-cyan-300 transition">
+              LogiPulse AI — Predictive Corridor & Risk Command
+            </h3>
+            <p class="text-sm text-zinc-400 mt-2.5 leading-relaxed">
+              Replaced 14 fragmented ERP spreadsheets with a real-time freight telemetry command center featuring probabilistic delay cones and one-click AI rerouting simulations.
+            </p>
+          </div>
+        </div>
+
+        <div class="px-6 py-4 bg-surface/60 border-t border-white/10 flex items-center justify-between">
+          <div class="flex flex-wrap gap-1.5">
+            <span class="px-2 py-0.5 rounded bg-white/5 text-zinc-300 text-[11px] font-mono">Telemetry UI</span>
+            <span class="px-2 py-0.5 rounded bg-white/5 text-zinc-300 text-[11px] font-mono">Scenario Sim</span>
+          </div>
+          <span class="text-xs font-mono font-semibold text-cyan-300 group-hover:translate-x-1 transition-transform">
+            Inspect Case Study →
+          </span>
+        </div>
+      </article>
+
+      <!-- PROJECT 2: DESIGN SYSTEMS -->
+      <article data-category="systems" class="glass-panel rounded-2xl overflow-hidden hover:border-white/25 transition flex flex-col justify-between">
+        <div>
+          <!-- Pure SVG Token Architecture Preview -->
+          <div class="p-5 bg-zinc-950/90 border-b border-white/10">
+            <div class="flex items-center justify-between text-[11px] font-mono mb-3">
+              <span class="text-indigo-300">MULTI-BRAND TOKEN ENGINE</span>
+              <span class="text-zinc-500">FIGMA + REACT</span>
+            </div>
+            <div class="h-28 rounded-lg bg-obsidian border border-white/5 p-3.5 grid grid-cols-3 gap-2.5 items-center">
+              <div class="p-2.5 rounded bg-surface border border-white/10">
+                <div class="text-[9px] font-mono text-zinc-400">surface.base</div>
+                <div class="mt-1.5 h-4 rounded bg-zinc-900 border border-white/15"></div>
+                <div class="text-[9px] font-mono text-zinc-500 mt-1">#09090B</div>
+              </div>
+              <div class="p-2.5 rounded bg-surface border border-cyan-400/20">
+                <div class="text-[9px] font-mono text-cyan-300">signal.info</div>
+                <div class="mt-1.5 h-4 rounded bg-cyan-400"></div>
+                <div class="text-[9px] font-mono text-zinc-500 mt-1">AAA 11.4:1</div>
+              </div>
+              <div class="p-2.5 rounded bg-surface border border-emerald-400/20">
+                <div class="text-[9px] font-mono text-emerald-300">signal.ok</div>
+                <div class="mt-1.5 h-4 rounded bg-emerald-400"></div>
+                <div class="text-[9px] font-mono text-zinc-500 mt-1">AAA 9.8:1</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-6">
+            <div class="flex items-center justify-between text-xs font-mono text-zinc-400 mb-2">
+              <span>DESIGN SYSTEMS ARCHITECTURE</span>
+              <span>2025</span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white">
+              Prism UI — Semantic Token & Dense Table System
+            </h3>
+            <p class="text-sm text-zinc-400 mt-2.5 leading-relaxed">
+              Architected a 140-component multi-theme design system uniting web, iOS, and high-frequency analytical data grids across 6 engineering squads.
+            </p>
+          </div>
+        </div>
+
+        <div class="px-6 py-4 bg-surface/60 border-t border-white/10 flex items-center justify-between">
+          <div class="flex flex-wrap gap-1.5">
+            <span class="px-2 py-0.5 rounded bg-white/5 text-zinc-300 text-[11px] font-mono">Design Tokens</span>
+            <span class="px-2 py-0.5 rounded bg-white/5 text-zinc-300 text-[11px] font-mono">WCAG AAA</span>
+          </div>
+          <span class="text-xs font-mono text-emerald-400">-48% UI dev cycle</span>
+        </div>
+      </article>
+
+      <!-- PROJECT 3: FINTECH & TREASURY -->
+      <article data-category="fintech" class="glass-panel rounded-2xl overflow-hidden hover:border-white/25 transition flex flex-col justify-between">
+        <div>
+          <!-- Pure SVG Cashflow Sparkline Preview -->
+          <div class="p-5 bg-zinc-950/90 border-b border-white/10">
+            <div class="flex items-center justify-between text-[11px] font-mono mb-3">
+              <span class="text-amber-300">LIQUIDITY & RUNWAY ENGINE</span>
+              <span class="text-emerald-400">+18.2 MO RUNWAY</span>
+            </div>
+            <div class="h-28 rounded-lg bg-obsidian border border-white/5 p-3 flex items-end gap-2">
+              <div class="flex-1 bg-amber-400/20 rounded-t h-[38%]"></div>
+              <div class="flex-1 bg-amber-400/30 rounded-t h-[52%]"></div>
+              <div class="flex-1 bg-amber-400/45 rounded-t h-[48%]"></div>
+              <div class="flex-1 bg-amber-400/60 rounded-t h-[68%]"></div>
+              <div class="flex-1 bg-amber-400/80 rounded-t h-[82%]"></div>
+              <div class="flex-1 bg-emerald-400 rounded-t h-[96%]"></div>
+            </div>
+          </div>
+
+          <div class="p-6">
+            <div class="flex items-center justify-between text-xs font-mono text-zinc-400 mb-2">
+              <span>FINTECH & TREASURY ANALYTICS</span>
+              <span>2025</span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white">
+              TreasuryFlow — Multi-Currency Cash & Burn OS
+            </h3>
+            <p class="text-sm text-zinc-400 mt-2.5 leading-relaxed">
+              Designed real-time liquidity forecasting, interactive headcount burn sliders, and automated tax-vault rules for scaling enterprise finance teams.
+            </p>
+          </div>
+        </div>
+
+        <div class="px-6 py-4 bg-surface/60 border-t border-white/10 flex items-center justify-between">
+          <div class="flex flex-wrap gap-1.5">
+            <span class="px-2 py-0.5 rounded bg-white/5 text-zinc-300 text-[11px] font-mono">FinTech UX</span>
+            <span class="px-2 py-0.5 rounded bg-white/5 text-zinc-300 text-[11px] font-mono">Tabular Data</span>
+          </div>
+          <span class="text-xs font-mono text-amber-300">+41% WAU lift</span>
+        </div>
+      </article>
+
+      <!-- PROJECT 4: AI OBSERVABILITY -->
+      <article data-category="analytics" class="glass-panel rounded-2xl overflow-hidden hover:border-white/25 transition flex flex-col justify-between">
+        <div>
+          <!-- Pure SVG Latency Distribution Preview -->
+          <div class="p-5 bg-zinc-950/90 border-b border-white/10">
+            <div class="flex items-center justify-between text-[11px] font-mono mb-3">
+              <span class="text-emerald-300">MODEL DRIFT & TRACE INSPECTOR</span>
+              <span class="text-zinc-500">P99: 142ms</span>
+            </div>
+            <svg viewBox="0 0 420 110" class="w-full h-28 rounded-lg bg-obsidian border border-white/5 p-2">
+              <rect x="24" y="22" width="160" height="16" rx="4" fill="rgba(34,211,238,0.25)" stroke="#22D3EE" stroke-width="1"/>
+              <rect x="65" y="47" width="210" height="16" rx="4" fill="rgba(16,185,129,0.25)" stroke="#10B981" stroke-width="1"/>
+              <rect x="140" y="72" width="245" height="16" rx="4" fill="rgba(245,158,11,0.25)" stroke="#F59E0B" stroke-width="1"/>
+              <text x="32" y="33" fill="#CFFAFE" font-size="8.5" font-family="JetBrains Mono">RETRIEVAL (38ms)</text>
+              <text x="73" y="58" fill="#D1FAE5" font-size="8.5" font-family="JetBrains Mono">REASONING CHAIN (64ms)</text>
+              <text x="148" y="83" fill="#FEF3C7" font-size="8.5" font-family="JetBrains Mono">VERIFICATION & GUARDRAIL (40ms)</text>
+            </svg>
+          </div>
+
+          <div class="p-6">
+            <div class="flex items-center justify-between text-xs font-mono text-zinc-400 mb-2">
+              <span>AI EVALUATION & OBSERVABILITY</span>
+              <span>2024</span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white">
+              TraceLens — Multi-Agent Latency & Drift Debugger
+            </h3>
+            <p class="text-sm text-zinc-400 mt-2.5 leading-relaxed">
+              Visualized nested LLM execution spans, token cost attributions, and semantic drift alerts so ML engineers diagnose production regressions in seconds.
+            </p>
+          </div>
+        </div>
+
+        <div class="px-6 py-4 bg-surface/60 border-t border-white/10 flex items-center justify-between">
+          <div class="flex flex-wrap gap-1.5">
+            <span class="px-2 py-0.5 rounded bg-white/5 text-zinc-300 text-[11px] font-mono">AI Tooling</span>
+            <span class="px-2 py-0.5 rounded bg-white/5 text-zinc-300 text-[11px] font-mono">Flamegraphs</span>
+          </div>
+          <span class="text-xs font-mono text-cyan-300">2.6x faster RCA</span>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- 3. DESIGN PHILOSOPHY & CRAFT PILLARS -->
+  <section id="methodology" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 border-t border-white/10">
+    <div class="max-w-2xl mb-10">
+      <span class="font-mono text-xs uppercase tracking-widest text-emerald-400">02 / Systems Methodology</span>
+      <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1.5">Principles Behind High-Trust Interfaces</h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="glass-panel rounded-2xl p-6">
+        <div class="w-10 h-10 rounded-xl bg-cyan-400/10 border border-cyan-400/25 flex items-center justify-center text-cyan-300 font-mono text-sm font-bold mb-4">
+          01
+        </div>
+        <h3 class="font-display text-lg font-bold text-white">Signal-to-Noise Discipline</h3>
+        <p class="text-sm text-zinc-400 mt-2 leading-relaxed">
+          Reserve high-chroma hues strictly for anomalies, thresholds, and user actions. Calm obsidian surfaces allow operators to scan dense telemetry for hours without visual fatigue.
+        </p>
+      </div>
+
+      <div class="glass-panel rounded-2xl p-6">
+        <div class="w-10 h-10 rounded-xl bg-emerald-400/10 border border-emerald-400/25 flex items-center justify-center text-emerald-300 font-mono text-sm font-bold mb-4">
+          02
+        </div>
+        <h3 class="font-display text-lg font-bold text-white">Explainable AI & Uncertainty</h3>
+        <p class="text-sm text-zinc-400 mt-2 leading-relaxed">
+          Algorithms shouldn’t be black boxes. Every predictive curve pairs confidence intervals with deterministic trade-off readouts so human experts stay in command.
+        </p>
+      </div>
+
+      <div class="glass-panel rounded-2xl p-6">
+        <div class="w-10 h-10 rounded-xl bg-amber-400/10 border border-amber-400/25 flex items-center justify-center text-amber-300 font-mono text-sm font-bold mb-4">
+          03
+        </div>
+        <h3 class="font-display text-lg font-bold text-white">Code-Aligned Token Systems</h3>
+        <p class="text-sm text-zinc-400 mt-2 leading-relaxed">
+          Every component is designed alongside responsive constraints, tabular monospace numerals, and keyboard-first accessibility so production builds match design intent 1:1.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. FOOTER & CONTACT -->
+  <footer id="contact" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 border-t border-white/10">
+    <div class="glass-panel rounded-3xl p-8 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 border border-cyan-400/20">
+      <div>
+        <span class="font-mono text-xs text-cyan-300">AVAILABLE FOR PRINCIPAL DESIGN & AI PRODUCT WORK</span>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1.5">Let’s design your next flagship system.</h2>
+        <p class="text-sm text-zinc-400 mt-1.5">Direct inquiries, portfolio walkthroughs, and design systems advisory.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-3">
+        <button onclick="copyText('alex.rivera.design@example.com', 'Email address copied')" class="px-4 py-3 rounded-xl bg-white text-zinc-950 font-mono text-xs font-semibold hover:bg-zinc-200 transition flex items-center gap-2">
+          <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+          alex.rivera.design@example.com
+        </button>
+        <button onclick="openFlagshipModal()" class="px-4 py-3 rounded-xl bg-surface border border-white/15 text-cyan-300 font-mono text-xs font-semibold hover:bg-surfaceElevated transition">
+          View #logipulse
+        </button>
+      </div>
+    </div>
+    <div class="mt-8 flex flex-col sm:flex-row items-center justify-between text-xs font-mono text-zinc-500 gap-4">
+      <span>© 2026 Alex Rivera — Product & Data Visualization Portfolio</span>
+      <span>Direct Flagship Deep-Link: /#logipulse</span>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- 5. FLAGSHIP CASE STUDY MODAL (#logipulse — Answer 2 Deep-Link Target) -->
+  <!-- ===================================================================== -->
+  <div id="logipulse-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-2 sm:p-6 overflow-y-auto">
+    <div class="glass-panel border border-cyan-400/35 rounded-2xl max-w-4xl w-full my-auto max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
+      
+      <!-- Sticky Modal Header -->
+      <div class="px-5 py-4 bg-surface border-b border-white/10 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span class="px-2.5 py-0.5 rounded bg-cyan-400/15 border border-cyan-400/30 text-cyan-300 font-mono text-xs font-semibold">
+            FLAGSHIP WORK • #logipulse
+          </span>
+          <h3 class="font-display font-bold text-white text-sm sm:text-base">LogiPulse AI Command Center</h3>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="copyText(window.location.href, 'Flagship #logipulse URL copied')" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-300 font-mono text-xs flex items-center gap-1.5 transition">
+            <i data-lucide="link" class="w-3.5 h-3.5 text-cyan-300"></i>
+            Copy Link
+          </button>
+          <button onclick="closeFlagshipModal()" aria-label="Close modal" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-rose-500/20 hover:text-rose-300 border border-white/10 text-zinc-300 font-mono text-xs transition">
+            Close ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- Scrollable Deep-Dive Content -->
+      <div class="p-5 sm:p-8 overflow-y-auto space-y-8">
+        
+        <!-- Executive Summary & Measured Impact -->
+        <div>
+          <h4 class="font-display text-2xl sm:text-3xl font-bold text-white leading-tight">
+            Predictive Supply Chain Telemetry & Explainable Rerouting
+          </h4>
+          <p class="text-sm text-zinc-300 mt-3 leading-relaxed">
+            <strong>The Challenge:</strong> Global freight coordinators monitored 1,200+ active container shipments across 14 disconnected legacy tables and delayed carrier emails—resulting in costly port bottlenecks and reactive rerouting.
+          </p>
+          <p class="text-sm text-zinc-400 mt-2 leading-relaxed">
+            <strong>The Solution:</strong> Designed a unified dark-mode spatial telemetry canvas that visualizes probabilistic weather/port delay cones and lets dispatchers simulate AI-recommended corridor bypasses in one click.
+          </p>
+
+          <div class="grid grid-cols-3 gap-3 sm:gap-4 mt-6">
+            <div class="p-4 rounded-xl bg-obsidian border border-white/10">
+              <div class="font-mono text-xl sm:text-2xl font-bold text-emerald-300 tabular-nums">-18.4%</div>
+              <div class="text-xs text-zinc-400 mt-1">Mean transit delay</div>
+            </div>
+            <div class="p-4 rounded-xl bg-obsidian border border-white/10">
+              <div class="font-mono text-xl sm:text-2xl font-bold text-cyan-300 tabular-nums">$2.4M</div>
+              <div class="text-xs text-zinc-400 mt-1">Annual demurrage saved</div>
+            </div>
+            <div class="p-4 rounded-xl bg-obsidian border border-white/10">
+              <div class="font-mono text-xl sm:text-2xl font-bold text-amber-300 tabular-nums">90 sec</div>
+              <div class="text-xs text-zinc-400 mt-1">Down from 11m triage</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Live Telemetry & Routing Sandbox -->
+        <div class="rounded-2xl bg-obsidian border border-cyan-400/25 p-5 sm:p-6 space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4">
+            <div>
+              <span class="font-mono text-[11px] uppercase tracking-wider text-cyan-300">Interactive Prototype Sandbox</span>
+              <h5 class="font-display text-base font-bold text-white mt-0.5">Corridor #TP-09 Live Reroute Simulator</h5>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="setScenario('balanced')" id="btn-balanced" class="sim-btn px-3 py-1.5 rounded-lg text-xs font-mono bg-cyan-400 text-zinc-950 font-semibold transition">
+                Balanced AI
+              </button>
+              <button onclick="setScenario('speed')" id="btn-speed" class="sim-btn px-3 py-1.5 rounded-lg text-xs font-mono bg-surface text-zinc-300 border border-white/10 hover:text-white transition">
+                Priority Speed
+              </button>
+              <button onclick="setScenario('cost')" id="btn-cost" class="sim-btn px-3 py-1.5 rounded-lg text-xs font-mono bg-surface text-zinc-300 border border-white/10 hover:text-white transition">
+                Carbon & Cost Min
+              </button>
+            </div>
+          </div>
+
+          <!-- Dynamic Telemetry Readouts -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="p-3.5 rounded-xl bg-surface border border-white/5">
+              <div class="text-[11px] text-zinc-400 font-mono uppercase">On-Time SLA Confidence</div>
+              <div id="sim-eta" class="text-xl font-mono font-bold text-emerald-300 tabular-nums mt-1">94.2%</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-surface border border-white/5">
+              <div class="text-[11px] text-zinc-400 font-mono uppercase">Projected Transit Window</div>
+              <div id="sim-days" class="text-xl font-mono font-bold text-cyan-300 tabular-nums mt-1">4.5 days</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-surface border border-white/5">
+              <div class="text-[11px] text-zinc-400 font-mono uppercase">Container Unit Cost</div>
+              <div id="sim-cost" class="text-xl font-mono font-bold text-amber-300 tabular-nums mt-1">$1,180</div>
+            </div>
+          </div>
+
+          <!-- Dynamic SVG Corridor Visualization -->
+          <div class="rounded-xl bg-surface/80 border border-white/10 p-4">
+            <svg viewBox="0 0 600 165" class="w-full h-40">
+              <line x1="0" y1="40" x2="600" y2="40" stroke="rgba(255,255,255,0.05)" stroke-dasharray="4 4"/>
+              <line x1="0" y1="82" x2="600" y2="82" stroke="rgba(255,255,255,0.05)" stroke-dasharray="4 4"/>
+              <line x1="0" y1="124" x2="600" y2="124" stroke="rgba(255,255,255,0.05)" stroke-dasharray="4 4"/>
+              <!-- Storm Risk Zone -->
+              <circle cx="315" cy="112" r="30" fill="rgba(244, 63, 94, 0.14)" stroke="rgba(244, 63, 94, 0.45)" stroke-dasharray="3 3"/>
+              <text x="282" y="115" fill="#FDA4AF" font-size="9" font-family="JetBrains Mono">STORM CELL</text>
+              <!-- Dynamic Route Path -->
+              <path id="sim-route-path" d="M 30 125 Q 170 55, 315 72 T 570 42" fill="none" stroke="#22D3EE" stroke-width="3.5" stroke-linecap="round"/>
+              <!-- Nodes -->
+              <circle cx="30" cy="125" r="6" fill="#22D3EE"/>
+              <circle cx="315" cy="72" r="5" fill="#F59E0B"/>
+              <circle cx="570" cy="42" r="6" fill="#10B981"/>
+              <text x="20" y="148" fill="#A1A1AA" font-size="10" font-family="JetBrains Mono">PORT OF SHANGHAI</text>
+              <text x="468" y="26" fill="#A1A1AA" font-size="10" font-family="JetBrains Mono">PORT OF LOS ANGELES</text>
+            </svg>
+            <div class="mt-2 pt-2.5 border-t border-white/10 flex items-start gap-2 text-xs text-zinc-300 font-mono">
+              <span class="px-2 py-0.5 rounded bg-cyan-400/15 text-cyan-300 text-[10px] shrink-0">AI COPILOT</span>
+              <span id="sim-note">Recommended: Splits volume 70/30 across primary rail and regional hub to buffer weather congestion.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Before vs After & Component Anatomy -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="p-5 rounded-xl bg-surface border border-white/10">
+            <div class="text-xs font-mono text-rose-400 mb-1.5">BEFORE: LEGACY ERP TABLES</div>
+            <p class="text-xs text-zinc-400 leading-relaxed">
+              14 unlinked spreadsheets, raw UTC timestamps without timezone normalization, and zero visual distinction between minor delays and SLA-breaching disruptions.
+            </p>
+          </div>
+          <div class="p-5 rounded-xl bg-surface border border-emerald-400/25">
+            <div class="text-xs font-mono text-emerald-400 mb-1.5">AFTER: LOGIPULSE TELEMETRY OS</div>
+            <p class="text-xs text-zinc-300 leading-relaxed">
+              Unified exception queue sorted by financial impact, color-blind-safe status encoding, and deterministic cost/time comparisons before committing any reroute.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Non-blocking Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 translate-y-20 opacity-0 transition-all duration-300 px-4 py-3 rounded-xl bg-zinc-900 border border-cyan-400/40 text-white text-xs font-mono shadow-2xl flex items-center gap-2">
+    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+    <span id="toast-msg">Copied to clipboard</span>
+  </div>
+
+  <script>
+    // Initialize Lucide icons
+    if (window.lucide) {
+      lucide.createIcons();
+    }
+
+    // Toast notification helper
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = message;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 2600);
+    }
+
+    // Safe clipboard copy using execCommand
+    function copyText(text, successMsg) {
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+      showToast(successMsg);
+    }
+
+    // Category Filtering for Selected Work
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('#projects-grid article');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter;
+        filterButtons.forEach(b => {
+          b.className = 'filter-btn px-3.5 py-2 rounded-xl text-xs font-mono bg-surface text-zinc-400 border border-white/10 hover:text-white transition';
+        });
+        btn.className = 'filter-btn px-3.5 py-2 rounded-xl text-xs font-mono bg-white text-zinc-950 font-semibold transition';
+
+        cards.forEach(card => {
+          if (filter === 'all' || card.dataset.category === filter) {
+            card.style.display = 'flex';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // Flagship Modal & #logipulse URL Hash Synchronization
+    const modal = document.getElementById('logipulse-modal');
+
+    function openFlagshipModal(updateHash = true) {
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      if (updateHash && window.location.hash !== '#logipulse') {
+        history.pushState(null, '', '#logipulse');
+      }
+    }
+
+    function closeFlagshipModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+      if (window.location.hash === '#logipulse') {
+        history.pushState(null, '', window.location.pathname + window.location.search);
+      }
+    }
+
+    function checkUrlHash() {
+      if (window.location.hash === '#logipulse') {
+        openFlagshipModal(false);
+      }
+    }
+
+    window.addEventListener('hashchange', checkUrlHash);
+    window.addEventListener('DOMContentLoaded', checkUrlHash);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeFlagshipModal();
+    });
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeFlagshipModal();
+    });
+
+    // Interactive Scenario Simulator inside #logipulse
+    const scenarios = {
+      balanced: {
+        eta: '94.2%',
+        days: '4.5 days',
+        cost: '$1,180',
+        stroke: '#22D3EE',
+        path: 'M 30 125 Q 170 55, 315 72 T 570 42',
+        note: 'Recommended: Splits volume 70/30 across primary rail and regional hub to buffer weather congestion.'
+      },
+      speed: {
+        eta: '98.1%',
+        days: '2.8 days',
+        cost: '$1,540',
+        stroke: '#10B981',
+        path: 'M 30 125 Q 160 22, 315 44 T 570 42',
+        note: 'Priority mode: Shifts high-SLA SKUs to northern express bypass around Pacific storm cell.'
+      },
+      cost: {
+        eta: '88.6%',
+        days: '6.2 days',
+        cost: '$940',
+        stroke: '#F59E0B',
+        path: 'M 30 125 Q 190 95, 340 88 T 570 42',
+        note: 'Carbon & Cost Min: Consolidates full-container batches with slow-steaming fuel optimization.'
+      }
+    };
+
+    function setScenario(key) {
+      const s = scenarios[key];
+      document.getElementById('sim-eta').textContent = s.eta;
+      document.getElementById('sim-days').textContent = s.days;
+      document.getElementById('sim-cost').textContent = s.cost;
+      document.getElementById('sim-note').textContent = s.note;
+
+      const routePath = document.getElementById('sim-route-path');
+      routePath.setAttribute('d', s.path);
+      routePath.setAttribute('stroke', s.stroke);
+
+      document.querySelectorAll('.sim-btn').forEach(b => {
+        b.className = 'sim-btn px-3 py-1.5 rounded-lg text-xs font-mono bg-surface text-zinc-300 border border-white/10 hover:text-white transition';
+      });
+      const activeBtn = document.getElementById('btn-' + key);
+      activeBtn.className = 'sim-btn px-3 py-1.5 rounded-lg text-xs font-mono bg-cyan-400 text-zinc-950 font-semibold transition';
+    }
+  </script>
+</body>
+</html>
